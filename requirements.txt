@@ -1,0 +1,23 @@
+# retrieval
+langchain
+langchain-community
+langchain-chroma
+langchain-huggingface
+sentence-transformers
+chromadb==1.5.9
+
+# model
+langchain-groq
+
+# reading uploads
+pypdf
+cryptography  # pypdf pulls this in for encrypted PDFs
+python-docx
+
+# web app
+fastapi
+uvicorn[standard]
+python-multipart
+
+python-dotenv
+tzdata  # zoneinfo has no data of its own on slim images

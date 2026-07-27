@@ -1,0 +1,13 @@
+.git
+.gitignore
+.venv
+__pycache__
+*.pyc
+.env
+.env.*
+data_scoping
+DEPLOYMENT.md
+deploy.sh
+
+# rebuilt inside the image by run_pipeline.py
+vector_db

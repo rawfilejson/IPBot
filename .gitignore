@@ -1,0 +1,27 @@
+# os
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets*
+credentials*
+*token*.json
+
+# built from Knowledge_Base/ by run_pipeline.py
+vector_db/
+
+# editor / tooling
+.claude/
+.vscode/
+.idea/

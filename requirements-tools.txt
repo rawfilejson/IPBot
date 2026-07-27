@@ -1,0 +1,5 @@
+# only needed to refresh Knowledge_Base/, not to run the app
+-r requirements.txt
+
+pdfplumber
+requests
