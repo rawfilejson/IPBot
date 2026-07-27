@@ -1,3 +1,13 @@
+---
+title: IPBot
+emoji: 🎓
+colorFrom: blue
+colorTo: green
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # IPBot
 
 Ask your university anything, in any language
