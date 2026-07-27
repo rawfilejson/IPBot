@@ -171,7 +171,9 @@ Prompts are plain text in [`src/prompts/`](src/prompts) — changing how IPBot t
 
 ## Deployment notes
 
-The Space runs from the `Dockerfile`. Full walkthrough in [DEPLOYMENT.md](DEPLOYMENT.md); the short version is `./deploy.sh` once `space` is set as a remote.
+The Space runs from the `Dockerfile`. Full walkthrough in [DEPLOYMENT.md](DEPLOYMENT.md); the short version is `git push origin main` for GitHub and `./deploy.sh` for the Space.
+
+The two differ because the Hub rejects binary files unless they are in LFS, while GitHub's free LFS budget is small. `main` stays plain git, and `deploy.sh` builds an LFS-tracked branch only when publishing.
 
 1. `run_pipeline.py` runs at **build** time, so the index always matches the installed chromadb and the model is baked into the image. The first request pays nothing.
 2. `vector_db/` is not committed — it is derived from `Knowledge_Base/` and rebuilt on every build.
