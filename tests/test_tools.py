@@ -36,8 +36,7 @@ def test_parse_exam_row():
 
 @pytest.mark.parametrize("cell, is_room", [
     ("207", True), ("B103", True), ("0.19", True), ("LAB2, LAB3", True),
-    # a subject name wrapped onto the next grid row is not a room, and used to
-    # be read as one, which silently swallowed the class below it
+    # a subject name wrapped onto the next grid row is not a room, and used to be read as one, which silently swallowed the class below it
     ("Estruturas de Dados", False), ("ED", False), ("", False),
 ])
 def test_room_pattern(cell, is_room):

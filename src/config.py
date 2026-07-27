@@ -12,10 +12,9 @@ LLM_MODEL = os.getenv("IPBOT_LLM_MODEL", "llama-3.3-70b-versatile")
 CHUNK_SIZE = 1200
 CHUNK_OVERLAP = 120
 
-# two searches per question: one on the rewritten query, one on what the student
-# actually typed. the pool is re-ranked and trimmed to MAX_CONTEXT_DOCS.
-# 10 chunks is roughly 12k characters, which llama 3.3 swallows without noticing
-# and which is usually the difference between half an answer and a whole one.
+# two searches per question: one on the rewritten query, one on what the student actually typed
+# the pool is re-ranked and trimmed to MAX_CONTEXT_DOCS
+# 10 chunks is roughly 12k characters, which llama 3.3 swallows without noticing and which is usually the difference between half an answer and a whole one
 SEARCH_K_ROUTED = 14
 SEARCH_K_RAW = 6
 MAX_CONTEXT_DOCS = 10

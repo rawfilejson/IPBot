@@ -13,8 +13,7 @@ def test_terms_folds_accents():
 
 
 def test_terms_drops_english_filler():
-    # these used to survive and skew the re-rank towards whatever chunk
-    # happened to repeat them
+    # these used to survive and skew the re-rank towards whatever chunk happened to repeat them
     assert _terms("When are the EI exams?") == set()
     assert _terms("Where is the canteen") == {"canteen"}
 
@@ -47,8 +46,7 @@ def test_codes_expand_so_the_embedding_has_something_to_match(query, expected):
 
 
 @pytest.mark.parametrize("query", [
-    # "em" and "ec" are ordinary Portuguese words in lower case; expanding them
-    # would drag Engenharia Mecânica into every question containing "em"
+    # "em" and "ec" are ordinary Portuguese words in lower case; expanding them would drag Engenharia Mecânica into every question containing "em"
     "quando sao os exames em Braganca",
     "propinas para estudantes",
     "onde e a cantina",

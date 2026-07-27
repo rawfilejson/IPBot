@@ -12,8 +12,7 @@ ROOT = "https://portalold.ipb.pt"
 GUIDE = ROOT + "/index.php/pt/guiaects/cursos/"
 OUT = "Knowledge_Base/Programmes"
 
-# the portal has moved these slugs around before, so try the ones it has used
-# and take whichever answers with programme links
+# the portal has moved these slugs around before, so try the ones it has used and take whichever answers with programme links
 LEVELS = [
     {
         "prefix": "lic",

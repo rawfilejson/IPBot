@@ -1,4 +1,4 @@
-const GREETING = "👋 Hi! I'm **IPBot**, your assistant for the Polytechnic Institute of Bragança (IPB). Ask me about academic dates, regulations, tuition, scholarships, services, the schools or your class timetable — in any language. How can I help?";
+const GREETING = "👋 Hi! I'm **IPBot**, your assistant for the Polytechnic Institute of Bragança (IPB). Ask me about academic dates, regulations, tuition, scholarships, services, the schools or your class timetable - in any language. How can I help?";
 const STORE = "ipbot_state_v4";
 const LEGACY_STORE = "ipbot_state_v3";
 const AVATAR = "/assets/ipb_icon.png";
@@ -72,10 +72,9 @@ function uid(prefix) {
 }
 
 // conversation tree
-// every message is a node with one parent and any number of children. the
-// conversation on screen is the path from the root down to `leaf`; editing a
-// message or regenerating an answer adds a sibling instead of overwriting, so
-// nothing you have already been told ever disappears.
+// every message is a node with one parent and any number of children
+// the conversation on screen is the path from the root down to `leaf`
+// editing a message or regenerating an answer adds a sibling instead of overwriting, so nothing you have already been told ever disappears
 function pathOf(chat) {
     const out = [];
     let id = chat.leaf;
@@ -153,7 +152,7 @@ function blankChat(title) {
     return chat;
 }
 
-// v3 stored a flat array. replay it as a straight line so old chats survive.
+// v3 stored a flat array. replay it as a straight line so old chats survive
 function migrate(chat) {
     if (chat.nodes) return chat;
     chat.nodes = {};
@@ -206,9 +205,9 @@ function save() {
     try {
         localStorage.setItem(STORE, JSON.stringify(state));
     } catch (e) {
-        // the quota is gone, almost always because of old conversations. say so
-        // instead of dropping the write on the floor and looking like it worked.
-        toast("Storage is full — delete some chats to keep saving.");
+        // the quota is gone, almost always because of old conversations
+        // say so instead of dropping the write on the floor and looking like it worked
+        toast("Storage is full - delete some chats to keep saving.");
     }
 }
 
@@ -645,8 +644,8 @@ if (window.DOMPurify) DOMPurify.addHook("afterSanitizeAttributes", (n) => {
 });
 
 function mdToHtml(t) {
-    // if either library failed to load, show the text as text. returning it raw
-    // would hand unsanitised markup straight to innerHTML below.
+    // if either library failed to load, show the text as text
+    // returning it raw would hand unsanitised markup straight to innerHTML below
     if (!window.marked || !window.DOMPurify) return escapeHtml(t);
     try {
         return DOMPurify.sanitize(marked.parse(t));
@@ -738,8 +737,6 @@ function renderMessages(keepScroll) {
     const path = pathOf(chat);
     path.forEach((node, i) => box.appendChild(renderMsg(node, i, path)));
 
-    // switching to a version you never continued makes the thread go short, and
-    // that reads as "my messages are gone". say where they actually are.
     const elsewhere = !sending && otherBranchNotice(chat);
     if (elsewhere) box.appendChild(renderBranchNotice(elsewhere));
 
@@ -935,8 +932,7 @@ function switchBranch(nodeId, fromId) {
     const chat = state.conversations[state.current];
     const scroller = document.getElementById("scroll");
 
-    // where the message you clicked on is sitting right now, so the new version
-    // can be put in the same place instead of throwing you to the bottom
+    // where the message you clicked on is sitting right now, so the new version can be put in the same place instead of throwing you to the bottom
     const before = fromId && document.querySelector('.msg[data-node="' + fromId + '"]');
     const anchorTop = before ? before.getBoundingClientRect().top : null;
 
@@ -978,8 +974,7 @@ async function applyEdit(id, value) {
         return;
     }
 
-    // the old wording stays put as a sibling, so the answer it produced is still
-    // one click away under the version arrows
+    // the old wording stays put as a sibling, so the answer it produced is still one click away under the version arrows
     const fresh = forkNode(chat, id, text);
     if (node.role !== "user") {
         save();
@@ -1001,8 +996,8 @@ async function sendBack(id, value) {
         renderMessages();
         return;
     }
-    // the answer stays where it is; the corrected wording goes in underneath as
-    // your own message, so IPBot replies to what you wrote
+    // the answer stays where it is
+    // the corrected wording goes in underneath as your own message, so IPBot replies to what you wrote
     chat.leaf = id;
     addNode(chat, "user", text);
     save();
@@ -1036,10 +1031,9 @@ function buildEditor(m) {
 
     const hint = document.createElement("span");
     hint.className = "edit-hint";
-    hint.textContent = "Saves as a new version — the old one stays";
+    hint.textContent = "Saves as a new version - the old one stays";
 
-    // fixing what IPBot said and handing it straight back, so the next answer
-    // builds on your corrected wording instead of its own
+    // fixing what IPBot said and handing it straight back, so the next answer builds on your corrected wording instead of its own
     let back = null;
     if (m.role !== "user") {
         back = document.createElement("button");
@@ -1141,8 +1135,7 @@ function exportChats(ids, format) {
     download(JSON.stringify(payload, null, 1), name + ".json", "application/json");
 }
 
-// every id is reissued on the way in, so importing the same file twice makes
-// two copies instead of overwriting whatever happened to share an id
+// every id is reissued on the way in, so importing the same file twice makes two copies instead of overwriting whatever happened to share an id
 function adoptChat(raw) {
     if (!raw || typeof raw !== "object") return null;
     const chat = {
@@ -1423,8 +1416,7 @@ async function ask() {
     box.appendChild(t);
     scrollBottom();
 
-    // the server keeps only the last 16 turns, so there is no reason to upload
-    // an entire conversation on every question
+    // the server keeps only the last 16 turns, so there is no reason to upload an entire conversation on every question
     const history = path.slice(0, -1).slice(-HISTORY_TURNS).map(n => ({
         role: n.role === "assistant" ? "assistant" : "user",
         content: n.content
@@ -1442,8 +1434,7 @@ async function ask() {
     }
     inflight = null;
 
-    // the answer belongs to the branch it was asked on, whatever the user is
-    // looking at now
+    // the answer belongs to the branch it was asked on, whatever the user is looking at now
     const target = state.conversations[chatId];
     if (target && target.nodes[last.id]) {
         const node = {

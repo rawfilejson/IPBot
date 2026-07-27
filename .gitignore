@@ -18,10 +18,10 @@ secrets*
 credentials*
 *token*.json
 
-# built from Knowledge_Base/ by run_pipeline.py
+# built from Knowledge Base by run_pipeline.py
 vector_db/
 
-# editor / tooling
+# editor // tooling
 .claude/
 .vscode/
 .idea/

@@ -6,8 +6,7 @@ from src.config import DB_DIR
 from src.embeddings import get_embeddings
 
 
-# what the retriever sees before the model gets a say. run it from the repo root:
-#   python -m tools.search_cli
+# what the retriever sees before the model gets a say. run it from the repo root: python -m tools.search_cli
 def main():
     store = Chroma(persist_directory=DB_DIR, embedding_function=get_embeddings())
     if not store.get(limit=1)["ids"]:

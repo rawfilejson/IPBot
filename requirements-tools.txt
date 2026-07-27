@@ -1,4 +1,4 @@
-# only needed to refresh Knowledge_Base/, not to run the app
+# only needed to refresh Knowledge Base not to run the app
 -r requirements.txt
 
 pdfplumber

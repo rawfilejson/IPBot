@@ -30,8 +30,7 @@ def load_knowledge_base(kb_dir=KB_DIR):
             continue
 
         for page in pages:
-            # store the bare filename, not the absolute path: the index is built
-            # on one machine and read on another, and sources.py looks up by name
+            # store the bare filename, not the absolute path: the index is built on one machine and read on another, and sources.py looks up by name
             page.metadata["filename"] = path.name
             page.metadata["category"] = path.parent.name
 

@@ -4,9 +4,7 @@ from pathlib import Path
 
 from src.config import KB_DIR
 
-# every knowledge base file the bot can cite, pointed at the IPB page it came
-# from. anything missing here falls back to the homepage, which is a worse
-# answer but never a wrong one.
+# every knowledge base file the bot can cite, pointed at the IPB page it came from anything missing here falls back to the homepage, which is a worse answer but never a wrong one
 SOURCE_URLS = {
     # Academic calendar
     "calendario_academico_2025-26.pdf": "https://webdocs.ipb.pt/portal/download?docId=40821",
@@ -70,8 +68,7 @@ except FileNotFoundError:
     PROGRAMME_URLS = {}
 
 
-# the raw hostname is useless as a chip label: half the corpus lives on
-# webdocs.ipb.pt, so citing four documents produced four identical buttons
+# the raw hostname is useless as a chip label: half the corpus lives on webdocs.ipb.pt, so citing four documents produced four identical buttons
 CATEGORY_LABELS = {
     "Academic": "Academic calendar",
     "Admin_Financial": "Tuition & fees",

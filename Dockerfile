@@ -14,8 +14,7 @@ RUN pip install --no-cache-dir --user -r requirements.txt
 
 COPY --chown=user . .
 
-# builds the index and caches the embedding model into the image, so the first
-# student to ask something is not the one paying for both
+# builds the index and caches the embedding model into the image, so the first student to ask something is not the one paying for both
 RUN python run_pipeline.py
 
 EXPOSE 7860

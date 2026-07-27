@@ -17,8 +17,7 @@ DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
 
 YEAR = re.compile(r"(20\d{2})\s*/\s*(20\d{2})")
 
-# a room is short and always has a digit in it: 207, B103, 0.19. that digit is
-# what separates it from a subject name wrapped onto the next grid row.
+# a room is short and always has a digit in it: 207, B103, 0.19. that digit is what separates it from a subject name wrapped onto the next grid row
 ROOM = re.compile(r"[A-Za-z]{0,3}\d[\w.\-]{0,6}([,/]\s*[A-Za-z]{0,3}\d[\w.\-]{0,6})*$")
 
 
@@ -85,8 +84,7 @@ def parse_timetable(page):
             if not cell or "[" not in cell:
                 continue
 
-            # look just below for a room, but never skip past the rows in
-            # between: a wrapped subject line used to swallow the next class
+            # look just below for a room, but never skip past the rows in between: a wrapped subject line used to swallow the next class
             room = ""
             for below in range(row + 1, min(row + 5, len(grid))):
                 nearby = (grid[below][column] or "").replace("\n", " ").strip()
@@ -174,8 +172,7 @@ def main():
                             f"- {row['subject']}: {row['date']} at {row['time']}, room {row['room']}".rstrip()
                         )
 
-                # a subject with an exam but no class slot means the grid parse
-                # dropped rows. better to say so than to overwrite a good file.
+                # a subject with an exam but no class slot means the grid parse dropped rows. better to say so than to overwrite a good file
                 timetable = " ".join(lines).lower()
                 missing = [r["subject"] for r in sat if r["subject"].lower() not in timetable]
                 if missing:

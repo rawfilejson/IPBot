@@ -27,8 +27,8 @@ app = FastAPI(title="IPBot", docs_url=None, redoc_url=None)
 @app.middleware("http")
 async def security_headers(request, call_next):
     response = await call_next(request)
-    # everything is served from this origin, so nothing needs to reach out except
-    # the map embed. this is also what stops injected markup from phoning home.
+    # everything is served from this origin, so nothing needs to reach out except the map embed
+    # this is also what stops injected markup from phoning home
     response.headers["Content-Security-Policy"] = (
         "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
         "img-src 'self' data:; connect-src 'self'; "
@@ -79,8 +79,7 @@ def _read_pdf(data):
     for page in reader.pages:
         parts.append(page.extract_text() or "")
         size += len(parts[-1])
-        # only the first MAX_DOC_CHARS are ever used, so there is no point
-        # walking a page tree built to keep us busy
+        # only the first MAX_DOC_CHARS are ever used, so there is no point walking a page tree built to keep us busy
         if size > MAX_DOC_CHARS * 4:
             break
     return "\n".join(parts)
@@ -123,8 +122,7 @@ async def upload(file: UploadFile = File(...)):
     if suffix not in ACCEPTED:
         return {"name": name, "text": "", "error": "Upload a PDF, Word or text file."}
 
-    # read in slices and stop early, so an oversized upload is refused rather
-    # than pulled into memory in one piece and measured afterwards
+    # read in slices and stop early, so an oversized upload is refused rather than pulled into memory in one piece and measured afterwards
     buf = bytearray()
     while chunk := await file.read(1 << 20):
         buf += chunk

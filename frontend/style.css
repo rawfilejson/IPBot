@@ -1356,7 +1356,7 @@ kbd {
 	line-height: 1.5;
 }
 
-/* ---------- motion ---------- */
+/* motion */
 :root {
 	--ease: cubic-bezier(.22, .61, .36, 1);
 	--fast: .14s;
@@ -1407,8 +1407,7 @@ kbd {
 	}
 }
 
-/* only the newest message animates; re-rendering the whole thread on every
-   send would otherwise make the entire history flutter each time */
+/* only the newest message animates // re-rendering the whole thread on every send would otherwise make the entire history flutter each time */
 .messages .msg:last-child {
 	animation: rise var(--med) var(--ease) both;
 }
@@ -1561,7 +1560,7 @@ kbd {
 	}
 }
 
-/* ---------- search hits ---------- */
+/* search hits */
 .chat-hit {
 	display: flex;
 	flex-direction: column;
@@ -1599,7 +1598,7 @@ kbd {
 	padding: 0 2px;
 }
 
-/* ---------- send back ---------- */
+/* send back */
 .edit-back {
 	display: inline-flex;
 	align-items: center;
@@ -1618,7 +1617,7 @@ kbd {
 	background: var(--accent-soft);
 }
 
-/* ---------- screens ---------- */
+/* screens */
 @media (max-width: 900px) {
 	.col {
 		max-width: 88%;
@@ -1711,7 +1710,7 @@ kbd {
 	}
 }
 
-/* "your other messages are over there" */
+/* your other messages are over there */
 .branch-notice {
 	display: flex;
 	align-items: center;

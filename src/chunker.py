@@ -10,8 +10,8 @@ def chunk_documents(documents):
     for doc in documents:
         pieces = splitter.split_documents([doc])
 
-        # a timetable split in half loses the line naming the programme, so the
-        # second half retrieves for nobody. put the header back on every piece.
+        # a timetable split in half loses the line naming the programme, so the second half retrieves for nobody
+        # put the header back on every piece
         if doc.metadata.get("category") == "Schedules":
             header = doc.page_content.split("\n", 1)[0].strip()
             for piece in pieces:

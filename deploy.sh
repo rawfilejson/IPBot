@@ -1,10 +1,8 @@
 #!/usr/bin/env bash
-# Publishes the working tree to the Hugging Face Space as one fresh commit.
-#
-# Why this exists rather than "git push space main": the Hub refuses binary
-# files unless they are in LFS, and GitHub's free LFS budget is easy to
-# exhaust. So main stays plain git for GitHub, and the Space gets an
-# LFS-tracked orphan branch built here. Neither remote constrains the other.
+# Publishes the working tree to the Hugging Face Space as one fresh commit
+
+# Why this exists rather than "git push space main": the Hub refuses binary files unless they are in LFS, and GitHub's free LFS budget is easy to exhaust
+# So main stays plain git for GitHub, and the Space gets an LFS-tracked orphan branch built here. Neither remote constrains the other
 set -euo pipefail
 
 if ! git lfs version >/dev/null 2>&1; then
