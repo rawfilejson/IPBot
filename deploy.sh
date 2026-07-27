@@ -11,7 +11,15 @@ if ! git lfs version >/dev/null 2>&1; then
 fi
 
 branch=$(git rev-parse --abbrev-ref HEAD)
-trap 'git checkout -q "$branch" 2>/dev/null || true' EXIT
+
+# -f because the deploy branch leaves a fully staged index behind, and a plain
+# checkout refuses to overwrite it. without this an aborted run strands the repo
+# on an unborn branch
+cleanup() {
+    git checkout -f -q "$branch" 2>/dev/null || true
+    git branch -D hf-deploy >/dev/null 2>&1 || true
+}
+trap cleanup EXIT
 
 git lfs install --local >/dev/null
 git branch -D hf-deploy >/dev/null 2>&1 || true
@@ -25,10 +33,21 @@ printf '%s\n' '*.pdf filter=lfs diff=lfs merge=lfs -text' \
 
 git add -A
 
-# last line of defence before a force push to a public Space
-if git diff --cached --name-only | grep -qiE '(^|/)\.env|secret|credential|token|\.key$|\.pem$'; then
-    echo "refusing to deploy, this looks like a secret:"
-    git diff --cached --name-only | grep -iE '(^|/)\.env|secret|credential|token|\.key$|\.pem$'
+# last line of defence before a force push to a public Space.
+# .env.example is a template of placeholders and is meant to ship
+SECRETS='(^|/)\.env($|\.)|secret|credential|token|(api|groq|hf|access|private|auth|ssh)[_-]?key|\.key$|\.pem$'
+suspect=$(git diff --cached --name-only | grep -vE '^\.env\.example$' | grep -iE "$SECRETS" || true)
+if [ -n "$suspect" ]; then
+    echo "refusing to deploy, this file name looks like a secret:"
+    echo "$suspect"
+    exit 1
+fi
+
+# and a look at the content, in case a key is sitting in a file named innocently
+leak=$(git diff --cached -U0 | grep -oE '(gsk|hf|ghp|sk)_[A-Za-z0-9]{28,}' | head -3 || true)
+if [ -n "$leak" ]; then
+    echo "refusing to deploy, this looks like a live API key in the diff:"
+    echo "$leak" | cut -c1-12 | sed 's/$/.../'
     exit 1
 fi
 
